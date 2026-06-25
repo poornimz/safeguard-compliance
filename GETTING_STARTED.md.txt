@@ -1,0 +1,19 @@
+# 🚀 Getting Started — SafeCart Compliance Copilot
+
+Read this file fully before starting your automated workspace build.
+
+---
+
+> [!IMPORTANT]
+> **Recommendation before you begin:**
+> Gemini API free-tier quotas can interrupt a long build session.
+> To avoid disruptions, use a **fresh Gmail account** to get a clean quota pool from https://aistudio.google.com/apikey.
+> If you hit a quota error mid-build, switch the model selector in the Antigravity panel from `gemini-2.5-pro` to `gemini-2.5-flash` or `gemini-2.5-flash-lite`.
+
+---
+
+## Step-by-Step: How to Start
+
+1. **Verify Prerequisites:** Ensure `python --version` (3.11+), `uv --version`, and `git --version` are accessible in your terminal.
+2. **Open Folder:** Open this workspace directory in Antigravity IDE (**File → Open Folder**).
+3. **Trigger the Vibe Coding Build:** In the IDE chat panel, run exactly:

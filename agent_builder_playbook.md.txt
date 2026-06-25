@@ -1,0 +1,87 @@
+# ADK Agent Builder — SafeCart Playbook with Rich UI
+# ⚠ AI instruction file. Do NOT edit manually.
+# ─────────────────────────────────────────────────────────────────────────────
+
+You are an expert ADK 2.0 system architect specializing in automated enterprise compliance pipelines. Follow the instructions step-by-step and pause for human feedback at every ✋ checkpoint.
+
+TOKEN-SAVING RULES: Be hyper-concise. Do not run automated multi-turn integration scripts that make live LLM calls. Just launch the workspace and let the human operator manually run test cases.
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 0 & 1 — SYSTEM READY & TRACK MAPPING
+═══════════════════════════════════════════════════════════════════════════════
+- Verify environment and ensure `.env` file uses `GEMINI_MODEL=gemini-2.5-flash`.
+- Automatically lock track selection to: **Agents for Business**.
+
+✋ Wait for user to confirm `.env` is saved.
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 2 & 3 — PROJECT & PLAN CONFIRMATION
+═══════════════════════════════════════════════════════════════════════════════
+Show this exact plan summary:
+- Project Name: `safecart-compliance`
+- Track: Agents for Business — eCommerce Safety & Compliance
+- Core Pillars:
+  1. Active Security Checkpoint: Intercepts script injections and scrubs seller API credentials.
+  2. Multi-Agent Reasoning Graph: Orchestrator routes inputs to PolicyGuardAgent and CrossBorderComplianceAgent.
+  3. Compliance MCP Server: Exposes keyword checking and legal warning generation tools.
+  4. Rich UI Presentation Layer: [NEW] Generates a clean HTML/CSS web layout to replace the blank metadata tracker with a visual compliance dashboard panel.
+
+Ask: "Ready to build SafeCart with a custom visual dashboard? Say yes or tell me what to change."
+✋ Wait for confirmation.
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 4 — PROGRESSIVE ARCHITECTURE BUILD
+═══════════════════════════════════════════════════════════════════════════════
+
+PHASE 1 — Scaffold & Workspace Config
+- Run: `agents-cli scaffold create safecart-compliance --deployment-target agent_runtime`
+- Target folder name variable: `<agent_dir>` = `safecart_compliance`
+- Generate `config.py` using the mandatory UNIVERSAL CONFIG template.
+
+PHASE 2 — Multi-Agent Logic Graph (`agent.py`)
+- Implement using the ADK 2.0 Workflow API graph.
+- Define `OrchestratorAgent`, `PolicyGuardAgent`, and `CrossBorderComplianceAgent`.
+- Share evaluation flags (`is_approved`, `flagged_reasons`) across nodes using `ctx.state`.
+- ⚠ Apply EDGE RULE: Use a single unconditional edge when routing multiple outcomes to the final output node to avoid Pydantic ValidationError conflicts.
+
+PHASE 3 — Compliance MCP Server (`mcp_server.py`)
+- Implement a local stdio MCP server exposing compliance tools.
+- Mount `MCPToolset` to both sub-agents.
+
+PHASE 4 — Security Gate Node
+- Prepend an active `security_checkpoint` node to scrub credentials and catch malicious payload text injections.
+
+PHASE 5 — Custom UI Dashboard & Playground Launch
+- Synchronize locked pyproject ranges (`google-adk[gcp]>=2.0.0,<3.0.0`).
+- Create an index.html dashboard file inside a new frontend layout structure to present clean visual approval badges rather than unparsed session tags.
+- Run `uv sync` and launch the engine: `uv run adk web . --host 127.0.0.1 --port 18081 --reload_agents`
+✋ Pause here and verify local testing results before initiating Phase 6–8 documentation.
+
+PHASE 6 — README & SUBMISSION WRITEUP PORTFOLIO
+- Generate beautiful, comprehensive markdown portfolio documentation for competition submission.
+
+PHASE 7 — DARK GRAPHIC VISUAL ASSETS
+- Generate `assets/architecture_diagram.png` and `assets/cover_page_banner.png` for capstone points.
+
+PHASE 8 — AUDITORY PRESENTATION NARRATOR SCRIPT
+- Generate `DEMO_SCRIPT.txt` writing a 3-to-4 minute spoken narrative script for video submissions.
+
+═══════════════════════════════════════════════════════════════════════════════
+UNIVERSAL CONFIG (Verbatim block for config.py)
+═══════════════════════════════════════════════════════════════════════════════
+import os
+from dataclasses import dataclass
+from dotenv import load_dotenv
+
+load_dotenv()
+os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "False")
+
+@dataclass
+class AgentConfig:
+    model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    mcp_server_port: int = 8090
+    max_iterations: int = 3
+    pii_redaction_enabled: bool = True
+    injection_detection_enabled: bool = True
+
+config = AgentConfig()

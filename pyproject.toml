@@ -1,0 +1,9 @@
+[project]
+name = "safecart-compliance"
+version = "0.1.0"
+description = "SafeCart eCommerce Safety & Compliance Copilot"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk[gcp]>=2.0.0,<3.0.0",
+    "mcp>=1.0.0",
+]
