@@ -1,0 +1,60 @@
+🎙️ SafeCart Compliance Copilot — Demonstration Video Narrative Script
+⏱️ Duration: ~3-4 Minutes
+👥 Role: Presenter / Lead System Architect
+
+================================================================================
+[0:00 - 0:30] PART 1: INTRODUCTION & PROBLEM STATEMENT
+================================================================================
+
+(Visual: Presenter on camera or showing the cover banner of the SafeCart dashboard)
+
+"Hello everyone! Today, I’m excited to present SafeCart Compliance Copilot, our state-of-the-art solution designed to address one of the most critical challenges in modern e-commerce: safety and compliance auditing. 
+
+In a global marketplace, sellers upload thousands of product listings daily. Ensuring that these listings comply with safety guidelines, do not contain malicious payloads or script injections, redact confidential seller information, and adhere to international cross-border trade laws is a massive operational hurdle. SafeCart Compliance Copilot solves this by automating the entire evaluation pipeline using a highly secure, multi-agent reasoning graph."
+
+================================================================================
+[0:30 - 1:30] PART 2: ARCHITECTURE & SECURITY GATES
+================================================================================
+
+(Visual: Shift to the system architecture diagram showing the flow from Start to Security Checkpoint to Orchestrator to Sub-Agents)
+
+"Let's look at the underlying architecture. We built SafeCart using the Google Agent Development Kit 2.3 framework. 
+
+At the entry point of our reasoning graph is the Active Security Checkpoint. Unlike standard LLM applications that pass raw user inputs directly to the model, our security gate acts as a first line of defense:
+First, it performs automated credentials scrubbing. If a seller accidentally leaves sensitive API keys or credentials in a description, the checkpoint automatically redacts it, keeping the account safe.
+Second, it checks for malicious payload injections, detecting cross-site scripting or SQL injection attempts. If a malicious input is caught, the checkpoint flags it instantly and reroutes the flow directly to our final compiler, bypassing the LLMs entirely to conserve tokens and prevent model exploitation."
+
+================================================================================
+[1:30 - 2:45] PART 3: MULTI-AGENT REASONING & MCP TOOLS
+================================================================================
+
+(Visual: Show the Orchestrator, Policy Guard, and Cross-Border agents in action in the code or running on the terminal)
+
+"Once the input passes the security checkpoint, the Compliance Orchestrator Agent takes over. It evaluates the listing and decides which specialized sub-agents need to review it. It routes the flow dynamically:
+If the product is standard apparel, it might bypass deep checks. 
+If it is a consumer electronic device, it routes to our Policy Guard Agent to verify content guidelines, toxicity, or safety hazards. 
+And if it involves international shipping or dangerous materials, it triggers our Cross-Border Compliance Agent.
+
+To augment their capabilities, we built a local Compliance Model Context Protocol (MCP) server. This server exposes custom python tools for:
+1. `check_keywords` to instantly search listings for prohibited terms like explosives or drugs.
+2. `generate_legal_warning` to dynamically output category-specific warnings.
+
+These agents collaborate and write their findings to a shared, delta-tracked context state."
+
+================================================================================
+[2:45 - 3:45] PART 4: INTERACTIVE UI DEMO & CONCLUSION
+================================================================================
+
+(Visual: Live screen capture of the SafeCart Custom UI Dashboard. Click on 'Clean Listing', run a scan, show the glowing green APPROVED badge. Then click 'Exposed Credentials', show the scrubbed output. Then click 'Script Injection' and 'Dangerous Goods' to show the RED REJECTED badges and flagged reasons.)
+
+"Here is our custom-built SafeCart Compliance Dashboard. We designed this interface with rich glassmorphism aesthetics and glowing status badges for real-time visual feedback.
+
+When we load a 'Clean Listing' template and run the scan, the pipeline evaluates it and returns a glowing green 'APPROVED' badge. 
+
+But if we load the 'Exposed Credentials' template, our active checkpoint redacts the sensitive Google API key, logs the flag, and approves the listing safely. 
+
+If we load a 'Script Injection' payload, the security checkpoint immediately intercepts the attack, triggers a pulsing red 'REJECTED' badge, and prevents downstream LLM execution. 
+
+Finally, for 'Dangerous Goods', the Orchestrator routes the query to the CrossBorder agent, which invokes the MCP server to generate a shipping warning, rejecting the cross-border request.
+
+SafeCart Compliance Copilot delivers a secure, compliant, and automated safeguard for global e-commerce. Thank you!"

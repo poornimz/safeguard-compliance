@@ -1,11 +1,21 @@
 import uvicorn
 from google.adk.cli.fast_api import get_fast_api_app
+from fastapi.staticfiles import StaticFiles
 
-# Create the FastAPI server serving the custom compliance dashboard frontend
+# Create the FastAPI server
 app = get_fast_api_app(
     agents_dir="safecart_compliance",
     web=True,
-    web_assets_dir="frontend",
+)
+
+# Mutate app.router.routes to remove default Angular UI
+app.router.routes = [r for r in app.router.routes if getattr(r, "path", "") not in ("/dev-ui", "/dev-ui/")]
+
+# Mount our custom frontend
+app.mount(
+    "/dev-ui/",
+    StaticFiles(directory="frontend", html=True, follow_symlink=True),
+    name="static",
 )
 
 if __name__ == "__main__":
